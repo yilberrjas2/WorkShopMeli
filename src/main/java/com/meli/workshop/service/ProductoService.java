@@ -1,5 +1,6 @@
 package com.meli.workshop.service;
 
+import com.meli.workshop.dtos.ProductoRequestDTO;
 import com.meli.workshop.model.Producto;
 import com.meli.workshop.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
@@ -24,14 +25,21 @@ public class ProductoService {
         return productoRepository.findById(id);
     }
 
-    public Producto crear(Producto producto) {
+    public List<Producto> buscarPorNombre(String nombre) {
+        return productoRepository.findByNombreContainingIgnoreCase(nombre);
+    }
+
+    public Producto crear(ProductoRequestDTO dto) {
+        Producto producto = new Producto();
+        producto.setNombre(dto.getNombre());
+        producto.setPrecio(dto.getPrecio());
         return productoRepository.save(producto);
     }
 
-    public Optional<Producto> actualizar(Long id, Producto datosNuevos) {
+    public Optional<Producto> actualizar(Long id, ProductoRequestDTO dto) {
         return productoRepository.findById(id).map(existente -> {
-            existente.setNombre(datosNuevos.getNombre());
-            existente.setPrecio(datosNuevos.getPrecio());
+            existente.setNombre(dto.getNombre());
+            existente.setPrecio(dto.getPrecio());
             return productoRepository.save(existente);
         });
     }
