@@ -1,0 +1,26 @@
+src/main/java/com/meli/workshop/model/Producto.java
+  h_12f83edee5e894 14,19,23,49-56
+src/main/java/com/meli/workshop/service/ProductoService.java
+  h_12f83edee5e894 3,28-35,39,41-42
+src/main/java/com/meli/workshop/dtos/ProductoResponseDTO.java
+  h_12f83edee5e894 1-46
+src/main/java/com/meli/workshop/controller/ProductoController.java
+  h_12f83edee5e894 3-4,11,26,28-31,36,38,42-50,52,54,58-59,63-66,77-83
+src/main/java/com/meli/workshop/dtos/ProductoRequestDTO.java
+  h_12f83edee5e894 1-31
+pom.xml
+  h_12f83edee5e894 55-58
+src/main/java/com/meli/workshop/repository/ProductoRepository.java
+  h_12f83edee5e894 6-7,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "53938d9201d00291056c9e11c40f3bfad7b1d794",
+  "prompts": {},
+  "humans": {
+    "h_12f83edee5e894": {
+      "author": "Yilber Efren Rojas Garrido <yrojasgarrid@internal-admins-internal-traffic-l-6ad629-1124484131.us-east-1.elb.amazonaws.com>"
+    }
+  }
+}
