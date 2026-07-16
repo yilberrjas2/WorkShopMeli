@@ -1,0 +1,16 @@
+worcol/src/main/resources/application.properties
+  h_12f83edee5e894 1-12
+.gitignore
+  h_12f83edee5e894 1-2,4-6,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "126431501af60cb1fce5e8bea42831bea5f957bc",
+  "prompts": {},
+  "humans": {
+    "h_12f83edee5e894": {
+      "author": "Yilber Efren Rojas Garrido <yrojasgarrid@internal-admins-internal-traffic-l-6ad629-1124484131.us-east-1.elb.amazonaws.com>"
+    }
+  }
+}
