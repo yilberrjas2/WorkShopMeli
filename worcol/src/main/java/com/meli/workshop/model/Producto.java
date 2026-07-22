@@ -1,6 +1,12 @@
 package com.meli.workshop.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "productos")
@@ -9,14 +15,17 @@ public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nombre;
-    private double precio;
+
+    private BigDecimal precio;
+
     private String descripcion;
 
     public Producto() {
     }
 
-    public Producto(Long id, String nombre, double precio, String descripcion) {
+    public Producto(Long id, String nombre, BigDecimal precio, String descripcion) {
         this.id = id;
         this.nombre = nombre;
         this.precio = precio;
@@ -39,11 +48,11 @@ public class Producto {
         this.nombre = nombre;
     }
 
-    public double getPrecio() {
+    public BigDecimal getPrecio() {
         return precio;
     }
 
-    public void setPrecio(double precio) {
+    public void setPrecio(BigDecimal precio) {
         this.precio = precio;
     }
 

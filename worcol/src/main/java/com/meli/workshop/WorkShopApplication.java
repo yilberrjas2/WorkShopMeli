@@ -9,7 +9,4 @@ public class WorkShopApplication {
     public static void main(String[] args) {
         SpringApplication.run(WorkShopApplication.class, args);
     }
-
-
-
 }

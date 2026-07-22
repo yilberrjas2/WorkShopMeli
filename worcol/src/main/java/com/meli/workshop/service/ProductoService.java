@@ -1,12 +1,13 @@
 package com.meli.workshop.service;
 
 import com.meli.workshop.dtos.ProductoRequestDTO;
+import com.meli.workshop.exception.ProductoDuplicadoException;
+import com.meli.workshop.exception.ProductoNoEncontradoException;
 import com.meli.workshop.model.Producto;
 import com.meli.workshop.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductoService {
@@ -21,8 +22,9 @@ public class ProductoService {
         return productoRepository.findAll();
     }
 
-    public Optional<Producto> buscarPorId(Long id) {
-        return productoRepository.findById(id);
+    public Producto buscarPorId(Long id) {
+        return productoRepository.findById(id)
+                .orElseThrow(() -> new ProductoNoEncontradoException("No existe un producto con id " + id));
     }
 
     public List<Producto> buscarPorNombre(String nombre) {
@@ -30,25 +32,33 @@ public class ProductoService {
     }
 
     public Producto crear(ProductoRequestDTO dto) {
+        if (productoRepository.existsByNombreIgnoreCase(dto.getNombre())) {
+            throw new ProductoDuplicadoException("Ya existe un producto con el nombre: " + dto.getNombre());
+        }
+
         Producto producto = new Producto();
         producto.setNombre(dto.getNombre());
         producto.setPrecio(dto.getPrecio());
+        producto.setDescripcion(dto.getDescripcion());
+
         return productoRepository.save(producto);
     }
 
-    public Optional<Producto> actualizar(Long id, ProductoRequestDTO dto) {
-        return productoRepository.findById(id).map(existente -> {
-            existente.setNombre(dto.getNombre());
-            existente.setPrecio(dto.getPrecio());
-            return productoRepository.save(existente);
-        });
+    public Producto actualizar(Long id, ProductoRequestDTO dto) {
+        Producto existente = productoRepository.findById(id)
+                .orElseThrow(() -> new ProductoNoEncontradoException("No existe un producto con id " + id));
+
+        existente.setNombre(dto.getNombre());
+        existente.setPrecio(dto.getPrecio());
+        existente.setDescripcion(dto.getDescripcion());
+
+        return productoRepository.save(existente);
     }
 
-    public boolean eliminar(Long id) {
-        if (!productoRepository.existsById(id)) {
-            return false;
-        }
-        productoRepository.deleteById(id);
-        return true;
+    public void eliminar(Long id) {
+        Producto existente = productoRepository.findById(id)
+                .orElseThrow(() -> new ProductoNoEncontradoException("No existe un producto con id " + id));
+
+        productoRepository.delete(existente);
     }
 }
