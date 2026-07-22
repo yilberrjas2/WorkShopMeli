@@ -1,0 +1,23 @@
+worcol/src/main/java/com/meli/workshop/dtos/ProductoRequestDTO.java
+  h_8a230baba9ca4c 7-8,27
+worcol/src/main/java/com/meli/workshop/dtos/ProductoResponseDTO.java
+  h_8a230baba9ca4c 3-4,7-8
+worcol/src/main/java/com/meli/workshop/controller/ProductoController.java
+  h_8a230baba9ca4c 9-17
+worcol/src/main/java/com/meli/workshop/model/Producto.java
+  h_8a230baba9ca4c 4-5,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "25e4afdbb8699dcfed5778b54ad662ec3a490111",
+  "prompts": {},
+  "humans": {
+    "h_12f83edee5e894": {
+      "author": "Yilber Efren Rojas Garrido <yrojasgarrid@internal-admins-internal-traffic-l-6ad629-1124484131.us-east-1.elb.amazonaws.com>"
+    },
+    "h_8a230baba9ca4c": {
+      "author": "Yilber Rojas Garrido <yilberrojas2@gmail.com>"
+    }
+  }
+}
